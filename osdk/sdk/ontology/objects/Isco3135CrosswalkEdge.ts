@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionShift } from './ProductionShift.js';
-import type { AnomalyFlag } from './AnomalyFlag.js';
+import type { Isco3135ConceptNode } from './Isco3135ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TelemetryReading {
+export namespace Isco3135CrosswalkEdge {
   export type PropertyKeys =
-    | 'capturedAt'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAnomalous'
-    | 'measuredValue'
-    | 'readingId'
-    | 'sensorCode'
-    | 'shiftId'
-    | 'unitOfMeasure'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly flags: AnomalyFlag.ObjectSet;
-    readonly shift: $SingleLinkAccessor<ProductionShift>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3135ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapturedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capturedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -71,39 +82,33 @@ export namespace TelemetryReading {
     /**
      *   property status: active
      *
-     *   display name: 'IsAnomalous'
+     *   display name: 'MappingRelation'
      */
-    readonly isAnomalous: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredValue'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly measuredValue: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReadingId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly readingId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SensorCode'
+     *   display name: 'TargetConceptCode'
      */
-    readonly sensorCode: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly shiftId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'UnitOfMeasure'
-     */
-    readonly unitOfMeasure: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace TelemetryReading {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TelemetryReading, TelemetryReading.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3135CrosswalkEdge, Isco3135CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TelemetryReading.Props = keyof TelemetryReading.Props,
-  > = $Osdk.Instance<TelemetryReading, OPTIONS, K>;
+    K extends keyof Isco3135CrosswalkEdge.Props = keyof Isco3135CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3135CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TelemetryReading.Props = keyof TelemetryReading.Props,
+    K extends keyof Isco3135CrosswalkEdge.Props = keyof Isco3135CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TelemetryReading extends $ObjectTypeDefinition {
+export interface Isco3135CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TelemetryReading';
-  primaryKeyApiName: 'readingId';
+  apiName: 'Isco3135CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TelemetryReading.ObjectSet;
-    props: TelemetryReading.Props;
-    linksType: TelemetryReading.Links;
-    strictProps: TelemetryReading.StrictProps;
-    requiredProps: 'readingId';
-    apiName: 'TelemetryReading';
-    description: 'A single sensor measurement captured from the metal production plant during operations.';
-    displayName: 'Telemetry Reading';
+    objectSet: Isco3135CrosswalkEdge.ObjectSet;
+    props: Isco3135CrosswalkEdge.Props;
+    linksType: Isco3135CrosswalkEdge.Links;
+    strictProps: Isco3135CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3135CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3135 concepts to external registries.';
+    displayName: 'ISCO-3135 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +160,42 @@ export interface TelemetryReading extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      flags: $ObjectMetadata.Link<AnomalyFlag, true>;
-      shift: $ObjectMetadata.Link<ProductionShift, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco3135ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'readingId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CapturedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,39 +217,33 @@ export interface TelemetryReading extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAnomalous'
+       *   display name: 'MappingRelation'
        */
-      isAnomalous: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredValue'
+       *   display name: 'OntologyVerificationState'
        */
-      measuredValue: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReadingId'
+       *   display name: 'RepositoryAnchorId'
        */
-      readingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SensorCode'
+       *   display name: 'TargetConceptCode'
        */
-      sensorCode: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftId'
+       *   display name: 'TargetSchemeCode'
        */
-      shiftId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'UnitOfMeasure'
-       */
-      unitOfMeasure: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface TelemetryReading extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.TelemetryReading';
+    rid: 'ri.Isco3135CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'readingId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TelemetryReading = {
+export const Isco3135CrosswalkEdge = {
   type: 'object',
-  apiName: 'TelemetryReading',
+  apiName: 'Isco3135CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'readingId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TelemetryReading',
+    rid: 'ri.Isco3135CrosswalkEdge',
   },
-} satisfies TelemetryReading & { internalDoNotUseMetadata: { rid: string } } as TelemetryReading;
+} satisfies Isco3135CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3135CrosswalkEdge;
